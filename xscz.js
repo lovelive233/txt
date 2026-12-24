@@ -146,7 +146,7 @@
         new Promise((resolve) => {
           const link = document.createElement('link');
           link.rel = 'preload';
-          link.href = 'https://cdn.jsdelivr.net/gh/2321881815/music1@main/txt(2026).txt';
+          link.href = atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doLzIzMjE4ODE4MTUvbXVzaWMxQG1haW4vdHh0KDIwMjYpLnR4dA==');
           link.as = 'fetch';
           link.crossOrigin = 'anonymous';
           link.onload = resolve;
@@ -159,7 +159,7 @@
     // 先预加载资源，再加载文本内容
     preloadResources().then(() => {
       // 加载文本内容
-      fetch('https://cdn.jsdelivr.net/gh/2321881815/music1@main/txt(2026).txt')
+      fetch(atob('aHR0cHM6Ly9jZG4uanNkZWxpdnIubmV0L2doLzIzMjE4ODE4MTUvbXVzaWMxQG1haW4vdHh0KDIwMjYpLnR4dA=='))
         .then(response => {
           if (!response.ok) throw new Error('内容加载失败');
           return response.text();
