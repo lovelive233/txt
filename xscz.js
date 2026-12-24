@@ -137,7 +137,8 @@
   let currentPage = 1;
   let totalPages = 1;
   let itemsPerPage = 1000; // 每页显示1000个段落
-  
+  let bookTotal = 0; //✿✿小说总计数
+
   // 页面加载完成后初始化
   document.addEventListener('DOMContentLoaded', function() {
     // 预加载资源提升速度
@@ -166,6 +167,11 @@
         })
         .then(text => {
           originalText = text;
+          // ========== 统计✿✿小说总数==========
+          const bookMatch = originalText.match(/✿✿/g);
+          bookTotal = bookMatch ? bookMatch.length : 0;
+          bookTotalCountEl.textContent = `共 ${bookTotal} 本`;
+          // ======================================
           const lines = originalText.split(/\r?\n/);
           
           // 处理所有段落并存储
@@ -289,6 +295,9 @@
           }, 100);
         })
         .catch(error => {
+          // 加载失败，总数置0
+          bookTotal = 0;
+          if(bookTotalCountEl) bookTotalCountEl.textContent = `共 0 本`;
           document.getElementById('textContainer').textContent = '加载失败：' + error.message;
           // 即使加载失败也显示查找按钮
           document.getElementById('toggleSearchBtn').style.display = 'block';
@@ -320,6 +329,7 @@
     const firstPageBtn = document.getElementById('firstPageBtn');
     const prevPageBtn = document.getElementById('prevPageBtn');
     const nextPageBtn = document.getElementById('nextPageBtn');
+    const bookTotalCountEl = document.getElementById('bookTotalCount'); //总数dom
     const lastPageBtn = document.getElementById('lastPageBtn');
     const pageInfo = document.getElementById('pageInfo');
     
