@@ -14,11 +14,11 @@
         colors: {
           primary: '#07C160',
           doc: {
-            gray: '#F5F5F5',
-            text: '#333333',
-            lightText: '#8C8C8C'
+            gray: '#F5F5F5', /* 点击清除按钮后显示的颜色 */
+            text: '#000000', /* 输入查找的内容颜色 */
+            lightText: '#C1C1C1' /* 清除按钮+显示小说数颜色 */
           },
-          search: '#1677FF' // 蓝色
+          search: '#A9F4F9' /* 搜索输入框按钮颜色 */
         },
       },
     }
@@ -166,7 +166,7 @@
       padding: 0.20rem 0.50rem; /* 控制按钮内边距，影响按钮大小 */
       border-radius: 4px;
       background-color: rgba(255, 255, 255, 0.2); /* 磨砂透明底色 */
-      color: #fff;
+      color: #fff; /* 上下页按钮颜色 */
       font-size: 0.7rem; /* 控制按钮文字大小，间接影响按钮整体大小 */
       transition: all 0.2s ease-in-out;
       border: 1px solid rgba(255, 255, 255, 0.5); /* 半透边框增强玻璃感 */
@@ -185,7 +185,7 @@
     }
     .page-info {
       font-size: 0.8rem;
-      color: #8C8C8C;
+      color: #c1c1c1; /* 页数初始颜色 */
     }
     .link-disabled {
       opacity: 0.5;
